@@ -150,3 +150,10 @@ END AS bono_extra
 FROM t_empleado;
 
 Select id, nombre, total_compras, case when total_compras < 20000 then 'Nuevo' when total_compras between 20000 and 500000 then 'Regular' when total_compras between 500000 and 1000000 then 'Premium' when total_compras > 1000000 then 'VIP' else 'Nuevo' end as nivel_cliente from t_cliente;
+
+-- HAVING (condicion) permite filtrar los resultados de un GROUP BY
+-- GROUP BY (columna) permite agrupar los resultados de una consulta
+-- ORDER BY (columna) permite ordenar los resultados de una consulta
+-- COUNT (columna) permite contar el número de registros de una consulta
+-- SUM (columna) permite sumar los valores de una columna
+-- AVG (columna) permite calcular el promedio de los valores de una columna

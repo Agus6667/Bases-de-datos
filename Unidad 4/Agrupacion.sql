@@ -1717,3 +1717,31 @@ where stock > 0
 group by categoria
 having count(*) >= 5
 order by precio_promedio desc;
+
+--04-12-2026
+
+--Ejercicio 1: Obtener la cantidad de personas por ciudad.
+
+select ciudad, count(*) as personas
+from t_personal
+group by ciudad;
+
+--Ejercicio 2: Obtener la cantidad de pedidos por cliente.
+
+Select cliente, count(*) as pedidos
+from t_pedido
+group by cliente;
+
+--Ejercicio 3: Obtener la suma total de compras por cliente, solo aquellos que superen 1.000.000.
+
+select cliente, sum(total_pedido) as total_compras
+from t_pedido
+group by cliente
+having sum(total_pedido) > 1000000;
+
+--Ejercicio 4: Seleccionar a los vendedores que han vendido mas de 500.000 en total.
+
+select vendedor, sum(precio * cantidad) as total_ventas
+from t_venta
+group by vendedor
+having sum(precio * cantidad) > 500000;
